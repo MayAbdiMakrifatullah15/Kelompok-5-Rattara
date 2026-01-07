@@ -59,19 +59,19 @@
 						<!-- menu start -->
 						<nav class="main-menu">
 							<ul>
-								<li class="current-list-item"><a href="#">Home</a>
+								<li class="current-list-item"><a href="#">Beranda</a>
 									<ul class="sub-menu">
-										<li><a href="index.html">Static Home</a></li>
-										<li><a href="index_2.html">Slider Home</a></li>
+										<li><a href="index.html">Beranda Statis</a></li>
+										<li><a href="index_2.html">Beranda Slider</a></li>
 									</ul>
 								</li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="contact.html">Contact</a></li>
-								<li><a href="shop.html">Product</a>
+								<li><a href="about.html">Tentang</a></li>
+								<li><a href="contact.html">Kontak</a></li>
+								<li><a href="shop.html">Produk</a>
 									<ul class="sub-menu">
-										<li><a href="shop.html">Product</a></li>
-										<li><a href="checkout.html">Check Out</a></li>
-										<li><a href="single-product.html">Single Product</a></li>
+										<li><a href="shop.html">Produk</a></li>
+										<li><a href="checkout.html">Pembayaran</a></li>
+										<li><a href="single-product.html">Detail Produk</a></li>
 									</ul>
 								</li>
 								<li>
@@ -100,9 +100,9 @@
 					<span class="close-btn"><i class="fas fa-window-close"></i></span>
 					<div class="search-bar">
 						<div class="search-bar-tablecell">
-							<h3>Search For:</h3>
-							<input type="text" placeholder="Keywords">
-							<button type="submit">Search <i class="fas fa-search"></i></button>
+							<h3>Cari:</h3>
+							<input type="text" placeholder="Kata Kunci">
+							<button type="submit">Cari <i class="fas fa-search"></i></button>
 						</div>
 					</div>
 				</div>
@@ -248,11 +248,11 @@
                     <div class="text">Dapatkan diskon spesial untuk set keranjang rotan premium dengan kualitas terbaik. Produk handmade dengan desain elegan dan tahan lama.</div>
                     <!--Countdown Timer-->
                     <div class="time-counter">
-						<div class="time-countdown clearfix" data-countdown="2025/12/31 23:59">
-							<div class="counter-column"><div class="inner"><span class="count">00</span>Hari</div></div>
-							<div class="counter-column"><div class="inner"><span class="count">00</span>Jam</div></div>
-							<div class="counter-column"><div class="inner"><span class="count">00</span>Menit</div></div>
-							<div class="counter-column"><div class="inner"><span class="count">00</span>Detik</div></div>
+						<div class="time-countdown clearfix" id="special-offer-countdown" data-countdown-manual="true">
+							<div class="counter-column"><div class="inner"><span class="count" id="countdown-days">00</span>Hari</div></div>
+							<div class="counter-column"><div class="inner"><span class="count" id="countdown-hours">00</span>Jam</div></div>
+							<div class="counter-column"><div class="inner"><span class="count" id="countdown-minutes">00</span>Menit</div></div>
+							<div class="counter-column"><div class="inner"><span class="count" id="countdown-seconds">00</span>Detik</div></div>
 						</div>
 					</div>
                 	<a href="checkout.html" class="cart-btn mt-3"><i class="fas fa-shopping-cart"></i> Beli Sekarang</a>
@@ -273,7 +273,7 @@
 								<img src="img_avaters_avatar1.png" alt="">
 							</div>
 							<div class="client-meta">
-								<h3>May Abdi Makrifatullah <span>Pelanggan Rattara Rotan</span></h3>
+								<h3>Muhammad Adid Rizal <span>Pelanggan Rattara Rotan</span></h3>
 								<p class="testimonial-body">
 									" Keranjang rotan yang saya pesan tampil sangat estetik di ruang keluarga. Warnanya hangat dan kualitas anyamannya membuat rumah terasa lebih cozy. "
 								</p>
@@ -287,7 +287,7 @@
 								<img src="img_avaters_avatar2.png" alt="">
 							</div>
 							<div class="client-meta">
-								<h3>Revani Anisa <span>Pelanggan Rattara Rotan</span></h3>
+								<h3>Aqilah Sucie Anastasya Heriadi <span>Pelanggan Rattara Rotan</span></h3>
 								<p class="testimonial-body">
 									" Pengalaman belanja di Rattara Rotan sangat menyenangkan. Admin fast respon, pilihan produknya banyak, dan barang datang sesuai foto tanpa cacat. "
 								</p>
@@ -301,7 +301,7 @@
 								<img src="img_avaters_avatar3.png" alt="">
 							</div>
 							<div class="client-meta">
-								<h3>Aqilah Sucie Anastasya Heriadi <span>Pelanggan Rattara Rotan</span></h3>
+								<h3>Muhammad Adid Rizal <span>Pelanggan Rattara Rotan</span></h3>
 								<p class="testimonial-body">
 									" Kursi rotan dari Rattara sangat nyaman dan cocok untuk ruang tamu minimalis. Kualitas rotannya terasa kuat dan finishing-nya rapi sekali. "
 								</p>
@@ -441,6 +441,79 @@
 	<script src="js_sticker.js"></script>
 	<!-- main js -->
 	<script src="js_main.js"></script>
+	<!-- special offer countdown -->
+	<script>
+		// Wait for all scripts to load, especially js_main.js
+		setTimeout(function() {
+			// Calculate 7 days from now
+			var now = new Date();
+			var targetDate = new Date(now);
+			targetDate.setDate(now.getDate() + 7);
+			targetDate.setHours(23, 59, 59, 999); // Set to end of day
+			
+			// Store target date
+			var targetTime = targetDate.getTime();
+			
+			// Get countdown container
+			var countdownContainer = document.getElementById('special-offer-countdown');
+			if (!countdownContainer) {
+				return;
+			}
+			
+			// Restore original HTML structure if it was modified by js_main.js
+			if (!document.getElementById('countdown-days')) {
+				countdownContainer.innerHTML = '<div class="counter-column"><div class="inner"><span class="count" id="countdown-days">00</span>Hari</div></div>' +
+					'<div class="counter-column"><div class="inner"><span class="count" id="countdown-hours">00</span>Jam</div></div>' +
+					'<div class="counter-column"><div class="inner"><span class="count" id="countdown-minutes">00</span>Menit</div></div>' +
+					'<div class="counter-column"><div class="inner"><span class="count" id="countdown-seconds">00</span>Detik</div></div>';
+			}
+			
+			// Get countdown elements
+			var daysEl = document.getElementById('countdown-days');
+			var hoursEl = document.getElementById('countdown-hours');
+			var minutesEl = document.getElementById('countdown-minutes');
+			var secondsEl = document.getElementById('countdown-seconds');
+			
+			if (!daysEl || !hoursEl || !minutesEl || !secondsEl) {
+				return;
+			}
+			
+			// Manual countdown function
+			function updateCountdown() {
+				var now = new Date().getTime();
+				var distance = targetTime - now;
+				
+				if (distance < 0) {
+					daysEl.textContent = '00';
+					hoursEl.textContent = '00';
+					minutesEl.textContent = '00';
+					secondsEl.textContent = '00';
+					return;
+				}
+				
+				var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+				var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+				var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+				
+				// Format with leading zeros
+				var daysStr = days < 10 ? '0' + days : days.toString();
+				var hoursStr = hours < 10 ? '0' + hours : hours.toString();
+				var minutesStr = minutes < 10 ? '0' + minutes : minutes.toString();
+				var secondsStr = seconds < 10 ? '0' + seconds : seconds.toString();
+				
+				// Update the countdown display
+				daysEl.textContent = daysStr;
+				hoursEl.textContent = hoursStr;
+				minutesEl.textContent = minutesStr;
+				secondsEl.textContent = secondsStr;
+			}
+			
+			// Run immediately and then every second
+			updateCountdown();
+			setInterval(updateCountdown, 1000);
+		}, 500); // Wait 500ms to ensure js_main.js has run
+	</script>
 
 </body>
 </html>

@@ -30,6 +30,58 @@
 	<link rel="stylesheet" href="css_main.css">
 	<!-- responsive -->
 	<link rel="stylesheet" href="css_responsive.css">
+	<style>
+		.error {
+			border: 2px solid #dc3545 !important;
+		}
+		.payment-options .form-check-label {
+			cursor: pointer;
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 5px;
+			display: block;
+			transition: all 0.3s;
+		}
+		.payment-options .form-check-input:checked + .form-check-label {
+			background-color: #f0f8ff;
+			border-color: #F28123;
+		}
+		.payment-options .form-check-label i {
+			margin-right: 8px;
+			color: #F28123;
+		}
+		.address-box, .payment-box {
+			background: #f9f9f9;
+			padding: 15px;
+			border-radius: 5px;
+			margin-top: 10px;
+		}
+		.confirmation-icon {
+			animation: scaleIn 0.5s ease-out;
+		}
+		@keyframes scaleIn {
+			from {
+				transform: scale(0);
+				opacity: 0;
+			}
+			to {
+				transform: scale(1);
+				opacity: 1;
+			}
+		}
+		.order-summary-box {
+			background: #f9f9f9;
+			padding: 30px;
+			border-radius: 10px;
+		}
+		.total-row {
+			background-color: #F28123;
+			color: white;
+		}
+		.total-row td {
+			color: white !important;
+		}
+	</style>
 
 </head>
 <body>
@@ -59,19 +111,19 @@
 						<!-- menu start -->
 						<nav class="main-menu">
 							<ul>
-								<li class="current-list-item"><a href="#">Home</a>
+								<li class="current-list-item"><a href="#">Beranda</a>
 									<ul class="sub-menu">
-										<li><a href="index.html">Static Home</a></li>
-										<li><a href="index_2.html">Slider Home</a></li>
+										<li><a href="index.html">Beranda Statis</a></li>
+										<li><a href="index_2.html">Beranda Slider</a></li>
 									</ul>
 								</li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="contact.html">Contact</a></li>
-								<li><a href="shop.html">Product</a>
+								<li><a href="about.html">Tentang</a></li>
+								<li><a href="contact.html">Kontak</a></li>
+								<li><a href="shop.html">Produk</a>
 									<ul class="sub-menu">
-										<li><a href="shop.html">Product</a></li>
-										<li><a href="checkout.html">Check Out</a></li>
-										<li><a href="single-product.html">Single Product</a></li>
+										<li><a href="shop.html">Produk</a></li>
+										<li><a href="checkout.html">Pembayaran</a></li>
+										<li><a href="single-product.html">Detail Produk</a></li>
 									</ul>
 								</li>
 								<li>
@@ -100,9 +152,9 @@
 					<span class="close-btn"><i class="fas fa-window-close"></i></span>
 					<div class="search-bar">
 						<div class="search-bar-tablecell">
-							<h3>Search For:</h3>
-							<input type="text" placeholder="Keywords">
-							<button type="submit">Search <i class="fas fa-search"></i></button>
+							<h3>Cari:</h3>
+							<input type="text" placeholder="Kata Kunci">
+							<button type="submit">Cari <i class="fas fa-search"></i></button>
 						</div>
 					</div>
 				</div>
@@ -137,7 +189,7 @@
 						    <div class="card-header" id="headingOne">
 						      <h5 class="mb-0">
 						        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-						          Billing Address
+						          Alamat Penagihan
 						        </button>
 						      </h5>
 						    </div>
@@ -145,12 +197,12 @@
 						    <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
 						      <div class="card-body">
 						        <div class="billing-address-form">
-						        	<form action="index.html">
-						        		<p><input type="text" placeholder="Name"></p>
-						        		<p><input type="email" placeholder="Email"></p>
-						        		<p><input type="text" placeholder="Address"></p>
-						        		<p><input type="tel" placeholder="Phone"></p>
-						        		<p><textarea name="bill" id="bill" cols="30" rows="10" placeholder="Say Something"></textarea></p>
+						        	<form id="checkout-form">
+						        		<p><input type="text" id="billing-name" placeholder="Nama Lengkap *" required></p>
+						        		<p><input type="email" id="billing-email" placeholder="Email *" required></p>
+						        		<p><input type="text" id="billing-address" placeholder="Alamat Lengkap *" required></p>
+						        		<p><input type="tel" id="billing-phone" placeholder="Nomor Telepon *" required></p>
+						        		<p><textarea name="bill" id="billing-notes" cols="30" rows="5" placeholder="Catatan Pesanan (Opsional)"></textarea></p>
 						        	</form>
 						        </div>
 						      </div>
@@ -160,14 +212,22 @@
 						    <div class="card-header" id="headingTwo">
 						      <h5 class="mb-0">
 						        <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-						          Shipping Address
+						          Alamat Pengiriman
 						        </button>
 						      </h5>
 						    </div>
 						    <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
 						      <div class="card-body">
 						        <div class="shipping-address-form">
-						        	<p>Your shipping address form is here.</p>
+						        	<div class="form-check mb-3">
+						        		<input class="form-check-input" type="checkbox" id="copy-billing">
+						        		<label class="form-check-label" for="copy-billing">
+						        			Gunakan alamat penagihan sebagai alamat pengiriman
+						        		</label>
+						        	</div>
+						        	<p><input type="text" id="shipping-name" placeholder="Nama Penerima"></p>
+						        	<p><input type="text" id="shipping-address" placeholder="Alamat Pengiriman"></p>
+						        	<p><input type="tel" id="shipping-phone" placeholder="Nomor Telepon"></p>
 						        </div>
 						      </div>
 						    </div>
@@ -176,14 +236,51 @@
 						    <div class="card-header" id="headingThree">
 						      <h5 class="mb-0">
 						        <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-						          Card Details
+						          Metode Pembayaran
 						        </button>
 						      </h5>
 						    </div>
 						    <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
 						      <div class="card-body">
-						        <div class="card-details">
-						        	<p>Your card details goes here.</p>
+						        <div class="payment-method-form">
+						        	<div class="payment-options">
+						        		<div class="form-check mb-3">
+						        			<input class="form-check-input" type="radio" name="payment-method" id="payment-bank" value="bank-transfer" checked>
+						        			<label class="form-check-label" for="payment-bank">
+						        				<i class="fas fa-university"></i> Transfer Bank
+						        			</label>
+						        		</div>
+						        		<div class="form-check mb-3">
+						        			<input class="form-check-input" type="radio" name="payment-method" id="payment-card" value="credit-card">
+						        			<label class="form-check-label" for="payment-card">
+						        				<i class="fas fa-credit-card"></i> Kartu Kredit
+						        			</label>
+						        		</div>
+						        		<div class="form-check mb-3">
+						        			<input class="form-check-input" type="radio" name="payment-method" id="payment-cod" value="cod">
+						        			<label class="form-check-label" for="payment-cod">
+						        				<i class="fas fa-money-bill-wave"></i> Bayar di Tempat (COD)
+						        			</label>
+						        		</div>
+						        		<div class="form-check mb-3">
+						        			<input class="form-check-input" type="radio" name="payment-method" id="payment-ewallet" value="e-wallet">
+						        			<label class="form-check-label" for="payment-ewallet">
+						        				<i class="fas fa-wallet"></i> E-Wallet
+						        			</label>
+						        		</div>
+						        	</div>
+						        	<div id="card-details" class="card-details-form mt-4" style="display: none;">
+						        		<p><input type="text" id="card-number" placeholder="Nomor Kartu" maxlength="19"></p>
+						        		<p><input type="text" id="card-name" placeholder="Nama di Kartu"></p>
+						        		<div class="row">
+						        			<div class="col-md-6">
+						        				<p><input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5"></p>
+						        			</div>
+						        			<div class="col-md-6">
+						        				<p><input type="text" id="card-cvv" placeholder="CVV" maxlength="3"></p>
+						        			</div>
+						        		</div>
+						        	</div>
 						        </div>
 						      </div>
 						    </div>
@@ -198,8 +295,8 @@
 						<table class="order-details">
 							<thead>
 								<tr>
-									<th>Your order Details</th>
-									<th>Price</th>
+									<th>Detail Pesanan</th>
+									<th>Harga</th>
 								</tr>
 							</thead>
 							<tbody class="order-details-body">
@@ -235,7 +332,7 @@
 								</tr>
 							</tbody>
 						</table>
-						<a href="#" class="boxed-btn">Konfirmasi Pesanan</a>
+						<a href="#" class="boxed-btn" id="confirm-order-btn">Konfirmasi Pesanan</a>
 					</div>
 				</div>
 			</div>
@@ -336,6 +433,8 @@
 	<script src="js_sticker.js"></script>
 	<!-- main js -->
 	<script src="js_main.js"></script>
+	<!-- checkout js -->
+	<script src="js_checkout.js"></script>
 
 </body>
 </html>
